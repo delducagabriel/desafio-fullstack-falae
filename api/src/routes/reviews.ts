@@ -22,10 +22,10 @@ const reviewsRoutes: FastifyPluginAsync = async (app) => {
           type: 'object',
           required: ['external_id', 'company_id', 'rating', 'comment'],
           properties: {
-            external_id: { type: 'string', minLength: 1 },
-            company_id: { type: 'string', minLength: 1 },
+            external_id: { type: 'string', minLength: 3, maxLength: 256 },
+            company_id: { type: 'string', minLength: 2, maxLength: 256 },
             rating: { type: 'integer', minimum: 1, maximum: 5 },
-            comment: { type: 'string', minLength: 1 },
+            comment: { type: 'string', minLength: 10, maxLength: 1000 },
           },
           additionalProperties: false,
         },

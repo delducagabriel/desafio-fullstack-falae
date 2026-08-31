@@ -1,10 +1,15 @@
 import Fastify from 'fastify';
+import cors from '@fastify/cors';
 import { config } from './config.ts';
 import { runMigrations } from './migrate.ts';
 import healthRoutes from './routes/health.ts';
 import reviewRoutes from './routes/reviews.ts';
 
 const app = Fastify({ logger: true });
+
+app.register(cors, {
+  origin: true,
+});
 
 // Cada plugin de rota é montado no seu prefixo. Dentro do plugin,
 // as rotas são definidas como '/', '/:id' — relativas ao prefixo.

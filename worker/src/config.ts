@@ -1,7 +1,26 @@
 import { env } from 'node:process';
 import { hostname } from 'node:os';
 
-export const config = {
+export interface Config {
+  postgres: {
+    host: string;
+    port: number;
+    user: string;
+    password: string;
+    database: string;
+  };
+  analyzeApiUrl: string;
+  analyzeTimeoutMs: number;
+  pollIntervalMs: number;
+  maxAttempts: number;
+  backoffBaseMs: number;
+  backoffMaxMs: number;
+  workerId: string;
+  mockScenario: string | undefined;
+  clientId: string | undefined;
+}
+
+export const config: Config = {
   postgres: {
     host: env.POSTGRES_HOST ?? 'localhost',
     port: Number(env.POSTGRES_PORT ?? 5432),
@@ -29,4 +48,4 @@ export const config = {
   // x-client-id: isola rate limit entre clientes de teste
   mockScenario: env.MOCK_SCENARIO,
   clientId: env.CLIENT_ID,
-} as const;
+};
