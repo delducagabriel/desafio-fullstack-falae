@@ -71,5 +71,33 @@ services:
       retries: 10
       start_period: 10s
 
+  worker:
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    container_name: desafio-worker
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-falae}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-falae}
+      POSTGRES_DB: ${POSTGRES_DB:-falae}
+      ANALYZE_API_URL: http://mock-analysis-api:4000
+      ANALYZE_TIMEOUT_MS: ${ANALYZE_TIMEOUT_MS:-5000}
+      POLL_INTERVAL_MS: ${POLL_INTERVAL_MS:-2000}
+      MAX_ATTEMPTS: ${MAX_ATTEMPTS:-5}
+      BACKOFF_BASE_MS: ${BACKOFF_BASE_MS:-2000}
+      BACKOFF_MAX_MS: ${BACKOFF_MAX_MS:-60000}
+      MOCK_SCENARIO: ${MOCK_SCENARIO:-}
+      CLIENT_ID: ${CLIENT_ID:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mock-analysis-api:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+
 volumes:
   postgres_data:
